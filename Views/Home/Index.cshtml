@@ -1,0 +1,19 @@
+﻿@model IoTAirMonitor.Models.AirQualityReading
+@{
+    ViewData["Title"] = "IoT Air Quality Monitor";
+}
+
+<div class="container mt-5">
+    <h1>IoT Air Quality Monitoring System</h1>
+    <p><strong>Time:</strong> @Model.Timestamp</p>
+    <p><strong>AQI:</strong> <span style="color:@(Model.AQI > 200 ? "red" : "green")">@Model.AQI</span></p>
+    <p><strong>CO₂ (ppm):</strong> @Model.CO2</p>
+    <p><strong>PM2.5 (µg/m³):</strong> @Model.PM25</p>
+</div>
+
+<script>
+    setTimeout(() => {
+        location.reload();
+    }, 5000); // 5 sec me auto refresh
+</script>
+
